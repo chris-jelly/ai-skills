@@ -1,0 +1,10 @@
+[project]
+name = "ai-skills"
+requires-python = ">=3.14"
+version = "0.1"
+
+[tool.uv]
+dev-dependencies = []
+
+[tool.ruff]
+line-length = 100

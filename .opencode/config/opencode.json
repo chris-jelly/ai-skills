@@ -1,0 +1,8 @@
+{
+  "permission": {
+    "skill": {
+      "skill-creator": "allow",
+      "*": "allow"
+    }
+  }
+}
