@@ -15,7 +15,7 @@ Create detailed Product Requirements Documents in JSON format for the Ralph auto
 1. Receive a feature description from the user
 2. Ask 3-5 essential clarifying questions (with lettered options)
 3. Generate a structured PRD in JSON format based on answers
-4. Save to `prd.json`
+4. Save to `plans/prd.json` (relative to repository root)
 
 **Important:** Do NOT start implementing. Just create the PRD.
 
@@ -183,7 +183,7 @@ Generate the PRD as JSON with this structure:
 ## Output
 
 - **Format:** JSON
-- **Location:** Current directory
+- **Location:** `plans/` (relative to repository root)
 - **Filename:** `prd.json`
 
 ---
@@ -198,4 +198,4 @@ Before saving the PRD:
 - [ ] Acceptance criteria are verifiable strings (not checkbox format)
 - [ ] All stories have `priority` numbers (1 = highest)
 - [ ] All stories have `passes: false`
-- [ ] Saved to `prd.json`
+- [ ] Saved to `plans/prd.json` (repository root)
