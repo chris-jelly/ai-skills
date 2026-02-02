@@ -198,4 +198,19 @@ Before saving the PRD:
 - [ ] Acceptance criteria are verifiable strings (not checkbox format)
 - [ ] All stories have `priority` numbers (1 = highest)
 - [ ] All stories have `passes: false`
+- [ ] Validated JSON is valid (no trailing commas)
 - [ ] Saved to `plans/prd.json` (repository root)
+
+## JSON Validation
+
+Before saving `plans/prd.json`, ensure the JSON is valid by:
+```bash
+python -m json.tool plans/prd.json
+```
+**Pro tip:** Use Python when writing JSON files to ensure validity:
+```python
+import json
+json_data = {"project": "MyApp", ...}
+with open("plans/prd.json", "w") as f:
+    json.dump(json_data, f, indent=2)
+```
