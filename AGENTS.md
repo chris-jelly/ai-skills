@@ -23,9 +23,12 @@ ai-skills/
 ├── scripts/                   # Development tooling
 │   ├── init_skill.py        # Scaffold new skills
 │   ├── validate_skill.py    # Validate SKILL.md files
-│   └── package_skill.py     # Package for distribution
+│   ├── package_skill.py     # Package for distribution
+│   ├── skill_sync.py        # Fetch/diff/update from external sources
+│   └── skill_install.py     # Install/uninstall to platform directories
 ├── templates/                 # Skill templates
 │   └── basic-skill.md       # Starter template
+├── skills.kdl               # External skill source registry (KDL format)
 ├── pyproject.toml           # Python tooling (uv, ruff)
 └── README.md                 # Repository documentation
 ```
@@ -42,6 +45,8 @@ ai-skills/
 - **scripts/init_skill.py**: Create a new skill directory structure with template
 - **scripts/validate_skill.py**: Validate SKILL.md frontmatter and naming rules
 - **scripts/package_skill.py**: Package a skill into a distributable zip file
+- **scripts/skill_sync.py**: Fetch/diff/update skills from external sources declared in `skills.kdl`
+- **scripts/skill_install.py**: Install/uninstall skills to platform-specific global directories
 
 ### Templates
 
@@ -82,6 +87,16 @@ When working on this project:
 5. **Packaging**: 
    ```bash
    python scripts/package_skill.py skills/my-skill
+   ```
+
+6. **Fetching external skills**:
+   ```bash
+   uv run python scripts/skill_sync.py fetch
+   ```
+
+7. **Installing to platforms**:
+   ```bash
+   uv run python scripts/skill_install.py install
    ```
 
 ## Python Tooling

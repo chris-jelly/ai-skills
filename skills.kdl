@@ -1,0 +1,36 @@
+// Skill Registry Manifest
+// Declares external skill sources to fetch, track, and install.
+//
+// Format:
+//   source "<name>" {
+//       repo "<git-url>"          // Required: git repository URL
+//       path "<subdir>"           // Optional: subdirectory within repo (default: root)
+//       ref "<branch|tag|sha>"    // Optional: git ref to pin (default: "main")
+//       license "<identifier>"    // Required: SPDX license identifier
+//       attribution "<text>"      // Optional: attribution text
+//       skill "<skill-name>"      // Required: at least one skill to pull
+//   }
+//
+// Example:
+//   source "opencode-community" {
+//       repo "https://github.com/opencode-ai/community-skills"
+//       path "skills/"
+//       ref "main"
+//       license "MIT"
+//       attribution "OpenCode Community Contributors"
+//       skill "code-review"
+//       skill "test-gen"
+//   }
+//
+// Install section (optional): limit which skills get installed to global config.
+// If omitted, all skills in skills/ are eligible.
+//
+//   install {
+//       skill "code-review"
+//       skill "todoist"
+//
+//       // Per-platform overrides (fully replaces the default list for that platform)
+//       platform "codex" {
+//           skill "code-review"
+//       }
+//   }

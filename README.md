@@ -23,9 +23,12 @@ ai-skills/
 ├── scripts/                      # Development tools
 │   ├── init_skill.py           # Scaffold new skills
 │   ├── validate_skill.py       # Validate SKILL.md files
-│   └── package_skill.py        # Package for distribution
+│   ├── package_skill.py        # Package for distribution
+│   ├── skill_sync.py           # Fetch/diff/update from external sources
+│   └── skill_install.py        # Install/uninstall to platform directories
 ├── templates/                    # Skill templates
 │   └── basic-skill.md          # Starting template
+├── skills.kdl                  # External skill source registry
 ├── pyproject.toml              # Python tooling config
 ├── AGENTS.md                   # Project documentation
 └── README.md                   # This file
@@ -79,6 +82,90 @@ python scripts/package_skill.py skills/my-new-skill
 ```
 
 This creates `my-new-skill-skill.zip`.
+
+## Skill Sync Manager
+
+Manage skills from external sources and deploy them across AI coding platforms.
+
+### Registry: Fetching External Skills
+
+Declare external skill sources in `skills.kdl` at the repo root:
+
+```kdl
+source "my-source" {
+    repo "https://github.com/org/skills-repo"
+    path "skills/"
+    ref "main"
+    license "MIT"
+    attribution "Org Contributors"
+    skill "code-review"
+    skill "test-gen"
+}
+```
+
+Fetch skills from all sources:
+
+```bash
+uv run python scripts/skill_sync.py fetch
+```
+
+Fetch from a specific source:
+
+```bash
+uv run python scripts/skill_sync.py fetch --source my-source
+```
+
+Compare local skills against upstream:
+
+```bash
+uv run python scripts/skill_sync.py diff
+uv run python scripts/skill_sync.py diff code-review        # specific skill
+uv run python scripts/skill_sync.py diff --latest            # compare against HEAD
+```
+
+Update fetched skills to latest upstream:
+
+```bash
+uv run python scripts/skill_sync.py update
+uv run python scripts/skill_sync.py update --skill code-review
+uv run python scripts/skill_sync.py update --force           # overwrite local modifications
+```
+
+### Installer: Deploying Skills to Platforms
+
+Install skills to platform global directories (OpenCode: `~/.config/opencode/skills/`, Codex: `~/.agents/skills/`):
+
+```bash
+uv run python scripts/skill_install.py install               # all skills, all platforms
+uv run python scripts/skill_install.py install todoist        # specific skill
+uv run python scripts/skill_install.py install --platform opencode  # specific platform
+```
+
+List skills with per-platform install status:
+
+```bash
+uv run python scripts/skill_install.py list
+```
+
+Uninstall skills:
+
+```bash
+uv run python scripts/skill_install.py uninstall todoist
+uv run python scripts/skill_install.py uninstall todoist --platform codex
+```
+
+Optionally limit which skills are eligible for installation via `skills.kdl`:
+
+```kdl
+install {
+    skill "code-review"
+    skill "todoist"
+
+    platform "codex" {
+        skill "code-review"
+    }
+}
+```
 
 ## Skill Development Guidelines
 
