@@ -34,3 +34,12 @@
 //           skill "code-review"
 //       }
 //   }
+
+source "Jeffallan" {
+	repo "https://github.com/Jeffallan/claude-skills"
+	path "skills"
+	ref "main"
+	license "MIT"
+	attribution "Jeff Allan (github.com/Jeffalan)"
+	skill "kubernetes-specialist"
+}
